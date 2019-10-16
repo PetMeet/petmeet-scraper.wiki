@@ -123,7 +123,7 @@ For retrieve the pet list I pick all the `divs` with an anchor inside the `div` 
 </div>
 ```
 
-````python
+```python
 def parse_pets_urls(self, response):
         
     ...
