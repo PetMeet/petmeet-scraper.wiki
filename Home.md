@@ -22,3 +22,7 @@ All the resources must document who was the last author and which is the commit 
 ```
 Last Edit: [Saúl Eiros](https://github.com/SaulEiros) - commit [40e6edb](40e6edb0e1dda5950a78744243feba3a5d20d770)
 ```
+
+If you're working on a `Spider`, you must document the general aspects of the page, and how you are fetching the data, in order to make easy do future work on this ´Spider´ and let others know what are you doing and why are you doing it in that way.
+
+You can see this article as an example of how document in this wiki: [Spider | Protectora Vilagarcia](https://github.com/PetMeet/petmeet-scraper/wiki/Spider-%7C-Protectora-Vilagarcia)
