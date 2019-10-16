@@ -106,4 +106,35 @@ Pet list:
 </div>
 ```
 
+For retrieve the pet list I pick all the `divs` with an anchor inside the `div` of the list. Then for every item retrieved, i search his `href` that is the link for the pet page.
+
+```html
+<div class="cuadro_listado cuad2">
+    <a href="ficha/1977/"><img src="imas/animales/_1977/thumbnail.jpg" alt="Nacar" title="Nacar"></a>
+    <h2>Nacar</h2>
+    <strong class="estado estado2">en adopción</strong>
+    <p>Edad: 5 meses  y  1 día</p>
+    <p class="leer_completo">
+        <a href="ficha/1977/">Ver a Nacar</a>
+    </p>
+    <hr class="limpia">
+</div>
+```
+
+````python
+def parse_pets_urls(self, response):
+        
+    ...
+       
+    pet_urls = response.xpath("//div[@id='principal_contenidos']/div/a")
+
+    for url in pet_urls:
+        pet_page = url.attrib['href']
+        yield scrapy.Request(self.base_url + pet_page, callback = self.parse_pet_info)
+
+    ...
+
+```
+
+
 
