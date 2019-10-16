@@ -22,6 +22,7 @@ start_urls = ['http://protectoravilagarcia.org/listado/']
 ## Scraper
 ### Navigation
 ![Page Navigation Index](https://i.imgur.com/dXbv1fO.png)
+
 ```html
 <div class="contNavPaginado">
     <span class="navPaginado">
@@ -39,6 +40,17 @@ start_urls = ['http://protectoravilagarcia.org/listado/']
 
 Navigation trough this pages was a bit tricky. Pagination list is on the bottom of the list and has a list of buttons to change between the page index, go next, go back and go to the last page. 
 
-In a first approach, I tried to get the next button:
+In a first approach, I tried to get the next button getting it by his title property:
+
 ![Next Page Link](https://i.imgur.com/qiq4iRD.png)
+
+```html
+<a href="/listado.php?p=2" title="Página siguiente">»</a>
+```
+
+```python
+def get_next_page(self, response):
+        return response.xpath("//span[@class='navPaginado']/a[@title='Página siguiente']").attrib['href']
+```
+
 
