@@ -110,7 +110,9 @@ For retrieve the pet list I pick all the `divs` with an anchor inside the `div` 
 
 ```html
 <div class="cuadro_listado cuad2">
-    <a href="ficha/1977/"><img src="imas/animales/_1977/thumbnail.jpg" alt="Nacar" title="Nacar"></a>
+    <a href="ficha/1977/">
+        <img src="imas/animales/_1977/thumbnail.jpg" alt="Nacar" title="Nacar">
+    </a>
     <h2>Nacar</h2>
     <strong class="estado estado2">en adopción</strong>
     <p>Edad: 5 meses  y  1 día</p>
