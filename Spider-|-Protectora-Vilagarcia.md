@@ -1,7 +1,7 @@
 # Protectora Vilagarcia
 Last Edit: [Saúl Eiros](https://github.com/SaulEiros) - commit [40e6edb](40e6edb0e1dda5950a78744243feba3a5d20d770)
 
-Status: ![Status](https://img.shields.io/badge/status-In%20Develop-yellow?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-In%20Develop-yellow?style=for-the-badge)
 
 ## General Information
 ### Dependencies
@@ -138,5 +138,5 @@ def parse_pets_urls(self, response):
 
 ```
 
-### 
+### Fetching the Pet data
 
