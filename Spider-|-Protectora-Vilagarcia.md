@@ -37,6 +37,8 @@ start_urls = ['http://protectoravilagarcia.org/listado/']
 </div>
 ```
 
+Navigation trough this pages was a bit tricky. Pagination list is on the bottom of the list and has a list of buttons to change between the page index, go next, go back and go to the last page. 
 
-In this page, navigation was a bit trycky
+In a first approach, I tried to get the next button:
+![Next Page Link](https://i.imgur.com/qiq4iRD.png)
 
