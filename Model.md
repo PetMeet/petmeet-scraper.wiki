@@ -2,7 +2,8 @@
 
 This is the base model definition used for Pets.
 
-`class Pet(scrapy.Item):
+```python
+class Pet(scrapy.Item):
     
     name = scrapy.Field()                      # Pet name
     type = scrapy.Field()                      # Pet type (cat/dog)
@@ -16,6 +17,5 @@ This is the base model definition used for Pets.
     animal_shelter = scrapy.Field()            # Name of animal shelter
     animal_shelter_location = scrapy.Field()   # Animal shelter location (Format to be determined)
     description = scrapy.Field()               # Description offered by the animal shelter
-
-`
+```
 
