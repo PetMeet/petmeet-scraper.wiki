@@ -26,8 +26,7 @@ start_urls = ['http://protectoravilagarcia.org/listado/']
 ```html
 <div class="contNavPaginado">
     <span class="navPaginado">
-        <span class="conteoPaginador">Página 1 de 13 ¬ 
-        </span>
+        <span class="conteoPaginador">Página 1 de 13 ¬</span>
         <strong>1</strong> 
         <a href="/listado.php?p=2">2</a>
         <a href="/listado.php?p=3">3</a> 
@@ -50,7 +49,22 @@ In a first approach, I tried to get the next button getting it by his title prop
 
 ```python
 def get_next_page(self, response):
-        return response.xpath("//span[@class='navPaginado']/a[@title='Página siguiente']").attrib['href']
+    return response.xpath("//span[@class='navPaginado']/a[@title='Página siguiente']").attrib['href']
 ```
 
+This approach was working apparently, but in the page 2 a issue (yet undiscovered why) was binding the next page to the first one.
+
+In order to solve this I made a function to retrieve the total index of the page list, get a template of the next page URL and route to the next page manually. This fix works fine, but maybe it is improvable.
+
+![Page Navigation Total Pages](https://i.imgur.com/zR9bX0A.png)
+
+```html
+<span class="conteoPaginador">Página 1 de 13 ¬ </span>
+```
+
+```python
+def get_total_pages(self, response):
+    last_url = response.xpath("//span[@class='navPaginado']/a[@title='Última página']").attrib['href']
+    return int(re.search(r'\d+', last_url).group())
+```
 
