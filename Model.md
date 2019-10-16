@@ -1,5 +1,5 @@
 # Pet model
-Last Edit: [Bruno Lópezt](https://github.com/brunoLPZ) - commit []()
+Last Edit: [Bruno López](https://github.com/brunoLPZ) - commit []()
 
 ![Status](https://img.shields.io/badge/status-In%20Development-yellow?style=for-the-badge)
 
