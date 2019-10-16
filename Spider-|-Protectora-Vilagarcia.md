@@ -87,5 +87,23 @@ def parse_pets_urls(self, response):
         yield scrapy.Request(self.base_url + next_page, callback = self.parse_pets_urls)
 ```
 
+### Fetching the list items
+![Pet List](https://i.imgur.com/NfwKugR.png)
+
+Pet list:
+```html
+<div id="principal_contenidos"> 
+
+    ...
+
+    <div class="cuadro_listado cuad1">...</div>
+    <div class="cuadro_listado cuad2">...</div>
+    <div class="cuadro_listado cuad1">...</div>
+    <div class="cuadro_listado cuad2">...</div>
+
+    ...
+
+</div>
+```
 
 
