@@ -4,6 +4,14 @@ Last Edit: [Saúl Eiros](https://github.com/SaulEiros) - commit [40e6edb](40e6ed
 State: In development.
 
 ## General Information
+# Dependencies
+```python
+import scrapy
+import re
+from protectoras_scrap.models.Pet import Pet
+```
+
+# Spider Info
 ```python
 name = 'protectora_vilagarcia_spider.py'
 allowed_domains = ['protectoravilagarcia.org']
