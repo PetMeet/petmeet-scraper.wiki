@@ -63,8 +63,29 @@ In order to solve this I made a function to retrieve the total index of the page
 ```
 
 ```python
+index = 1
+total_pages = None
+
+...
+
 def get_total_pages(self, response):
     last_url = response.xpath("//span[@class='navPaginado']/a[@title='Última página']").attrib['href']
     return int(re.search(r'\d+', last_url).group())
 ```
+
+```python
+def parse_pets_urls(self, response):
+
+    if not (self.total_pages):
+        self.total_pages = self.get_total_pages(response)
+
+    ...
+
+    if (self.index < self.total_pages ):
+        self.index += 1 
+        next_page = self.navigation_template + str(self.index) 
+        yield scrapy.Request(self.base_url + next_page, callback = self.parse_pets_urls)
+```
+
+
 
