@@ -1,6 +1,8 @@
 # Protectora Vilagarcia
 Last Edit: [Saúl Eiros](https://github.com/SaulEiros) - commit [40e6edb](40e6edb0e1dda5950a78744243feba3a5d20d770)
 
+File: Not in master yet.
+
 ![Status](https://img.shields.io/badge/status-In%20Development-yellow?style=for-the-badge)
 
 ## General Information
