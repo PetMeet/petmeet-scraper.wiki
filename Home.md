@@ -27,5 +27,6 @@ If you're working on a `Spider`, you must document the general aspects of the pa
 
 You can see this article as an example of how document in this wiki: [Spider | Protectora Vilagarcia](https://github.com/PetMeet/petmeet-scraper/wiki/Spider-%7C-Protectora-Vilagarcia)
 
-## Models
-### Pet Model ![In Development](https://img.shields.io/badge/Status-In%20Development-yellow)
+## Resources
+### Models
+Pet Model ![In Development](https://img.shields.io/badge/Status-In%20Development-yellow)
