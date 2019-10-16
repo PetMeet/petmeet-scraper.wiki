@@ -4,14 +4,14 @@ Last Edit: [Saúl Eiros](https://github.com/SaulEiros) - commit [40e6edb](40e6ed
 State: In development.
 
 ## General Information
-# Dependencies
+### Dependencies
 ```python
 import scrapy
 import re
 from protectoras_scrap.models.Pet import Pet
 ```
 
-# Spider Info
+### Spider Info
 ```python
 name = 'protectora_vilagarcia_spider.py'
 allowed_domains = ['protectoravilagarcia.org']
@@ -20,4 +20,7 @@ start_urls = ['http://protectoravilagarcia.org/listado/']
 ```
 
 ## Scraper
+### Navigation
+![Page Navigation Index](https://imgur.com/dXbv1fO)
+In this page, navigation was a bit trycky
 
