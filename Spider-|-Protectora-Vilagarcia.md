@@ -1,7 +1,7 @@
 # Protectora Vilagarcia
 Last Edit: [Saúl Eiros](https://github.com/SaulEiros) - commit [40e6edb](40e6edb0e1dda5950a78744243feba3a5d20d770)
 
-![Status](https://img.shields.io/badge/status-In%20Develop-yellow?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-In%20Development-yellow?style=for-the-badge)
 
 ## General Information
 ### Dependencies
@@ -139,4 +139,49 @@ def parse_pets_urls(self, response):
 ```
 
 ### Fetching the Pet data
+![Pet Page](https://i.imgur.com/ox5Ljsp.png)
 
+```html
+<div id="principal_contenidos"> 
+   
+    ...
+    
+    <strong class="estado estado2"><span>en adopción</span></strong>
+
+    <dl>
+        <dt class="ficha_tipo">Clase </dt>
+	<dd class="ficha_tipo">Gato</dd>
+	<dt class="ficha_nombre">Nombre:</dt>
+	<dd class="ficha_nombre">Nacar</dd>
+	<dt class="ficha_desde">Desde </dt>
+	<dd class="ficha_desde">6-6-2019</dd>
+	
+        ...
+	
+    </dl>
+            
+    ...
+
+</div>
+```
+
+Once navigated to a Pet page, I can retrieve the information with accessing the desired `<dt>` because they all are marked with an unique class.
+
+```python
+def parse_pet_info(self, response):
+   
+    ...
+    
+    pet = Pet()
+
+    pet['name'] = response.xpath("//dd[@class='ficha_nombre']/text()").get()
+    pet['breed'] = response.xpath("//dd[@class='ficha_raza']/text()").get()
+    pet['sex'] = response.xpath("//dd[@class='ficha_sexo']/text()").get()
+    pet['born_date'] = response.xpath("//dd[@class='ficha_nacimiento']/text()").get()
+    pet['dangerous'] = None
+    pet['aptitude'] = None
+    pet['adult_weight'] = response.xpath("//dd[@class='ficha_peso']/text()").get()
+```
+
+## Further Work
+Further work may be adapt the Pet model and retrieve all the possible data required for the model.
