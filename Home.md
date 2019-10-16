@@ -1,4 +1,4 @@
-# ### Welcome to the petmeet-scraper wiki!
+# Welcome to the petmeet-scraper wiki!
 This is the wiki of the petmeet-scraper project.
 
 ## How to use the wiki?
