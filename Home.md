@@ -6,4 +6,8 @@ Here you can find all related with the scraper project and how the spiders work.
 
 There is three different statuses for the resources:
 
-![Done](https://img.shields.io/badge/status-Done-green?style=for-the-badge)![In Development](https://img.shields.io/badge/status-In%20Development-yellow?style=for-the-badge)![Need Work](https://img.shields.io/badge/status-Need%20Work-red?style=for-the-badge)
+![Done](https://img.shields.io/badge/status-Done-green?style=for-the-badge) For all the resources that are finished and working.
+
+![In Development](https://img.shields.io/badge/status-In%20Development-yellow?style=for-the-badge) For those resources that are being developed.
+
+![Need Work](https://img.shields.io/badge/status-Need%20Work-red?style=for-the-badge) For those resources that were Done and need an adjustment.
