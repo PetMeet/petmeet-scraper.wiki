@@ -21,6 +21,6 @@ start_urls = ['http://protectoravilagarcia.org/listado/']
 
 ## Scraper
 ### Navigation
-![Page Navigation Index](https://imgur.com/dXbv1fO)
+![Page Navigation Index](https://i.imgur.com/dXbv1fO.png)
 In this page, navigation was a bit trycky
 
