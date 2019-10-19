@@ -71,3 +71,7 @@ PROTECTORA_LUGO_PAGE_LINK_XPATH = "/html/body/table[@class='paginacion'][1]/tr/t
 def get_next_page(self, response):
         return response.xpath(PROTECTORA_LUGO_PAGE_LINK_XPATH).get()
 ```
+
+### Fetching the list items
+![List items](https://i.imgur.com/UKzmOLr.png)
+
