@@ -1,5 +1,5 @@
 # Protectora Lugo
-Last Edit: [Bruno López](https://github.com/brunoLPZ) - commit []()
+Last Edit: [Bruno López](https://github.com/brunoLPZ)
 
 Spider of web: [protectoralugo.org](http://www.protectoralugo.org/)
 
@@ -115,3 +115,41 @@ pet_urls = response.xpath(PROTECTORA_LUGO_PAGE_DETAILS_LINK_XPATH).getall()
             yield scrapy.Request(url, callback=self.parse_pet_info)
 ```
 
+### Fetching the Pet data
+
+![Pet data](https://i.imgur.com/LEr7TNF.png)
+
+```html
+<div class="item-page">
+    <div>...</div>
+    <div>...</div>
+    <div style="width: 300px">
+        Historia&nbsp;<b>14322</b><br>Nombre&nbsp;<b>RABUDA</b><br>Raza&nbsp;<b>Europeo</b><br>Sexo&nbsp;<b>Hembra</b><br>Fecha
+        de nacimiento&nbsp;<b>05/12/2018</b><br>Potencialmente peligroso&nbsp;<b>NO</b><br>Adoptable desde
+        el&nbsp;<b>25/10/2019</b><br>Aptitud&nbsp;<b>Compañía</b><br>Peso adulto&nbsp;<b>hasta 5 kg.</b><br></div>
+   <div>...</div>
+</div>
+```
+
+Quite easy again, the data is wrapped inside a ```div class="item-page">``` tag that contains the desired data. The pet informatiojn is inside the 7th div and the relevant elements appear inside the ```<b>``` tags. Once we have this information we just need to adapt it a little bit to match model specification.
+
+```python
+PROTECTORA_LUGO_PET_DATA_XPATH = "//div[@class='item-page']/div[7]/b/text()"
+
+data = response.xpath(PROTECTORA_LUGO_PET_DATA_XPATH).getall()
+
+        pet = Pet()
+
+        pet['name'] = data[1]
+        pet['pet_type'] = self.__get_pet_type(response)
+        pet['picture'] = self.__get_pet_picture_url(response)
+        pet['breed'] = data[2]
+        pet['sex'] = self.__get_pet_sex(data[3])
+        pet['born_date'] = data[4]
+        pet['dangerous'] = self.__is_pet_dangerous(data[5])
+        pet['adopted'] = self.__is_pet_adopted(response)
+        pet['resource_url'] = response.url
+        pet['animal_shelter'] = PROTECTORA_LUGO_NAME
+        pet['animal_shelter_location'] = PROTECTORA_LUGO_LOCATION 
+        pet['description'] = ''
+```
