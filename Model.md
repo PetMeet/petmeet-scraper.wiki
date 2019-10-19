@@ -11,7 +11,7 @@ This is the base model definition used for Pets.
 class Pet(scrapy.Item):
     
     name = scrapy.Field()                      # Pet name
-    type = scrapy.Field()                      # Pet type (cat/dog)
+    pet_type= scrapy.Field()                   # Pet type (cat/dog)
     picture = scrapy.Field()                   # Pet picture, (url to the resource)
     breed = scrapy.Field()                     # Pet breed
     sex = scrapy.Field()                       # Pet sex (male/female)
