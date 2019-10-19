@@ -27,7 +27,7 @@ start_urls = ['http://www.protectoralugo.org/templates/jt001_j25/html/com_wrappe
 
 ## Scraper
 ### Navigation
-![Page Navigation Index](https://imgur.com/hwO4R0P)
+![Page Navigation Index](https://i.imgur.com/hwO4R0P.png)
 
 ```html
 <table class="paginacion">
