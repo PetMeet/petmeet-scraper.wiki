@@ -62,3 +62,12 @@ start_urls = ['http://www.protectoralugo.org/templates/jt001_j25/html/com_wrappe
     </tbody>
 </table>
 ```
+
+Navigation in this page is quite simple, we just pick the current page which is the only ```<span>``` tag inside the paginator and then we look for the next sibling. If there isn't any more siblings we have reached the last page.
+
+```python
+PROTECTORA_LUGO_PAGE_LINK_XPATH = "/html/body/table[@class='paginacion'][1]/tr/td[@class='paginator']/span/following::a[1]/@href"
+
+def get_next_page(self, response):
+        return response.xpath(PROTECTORA_LUGO_PAGE_LINK_XPATH).get()
+```
