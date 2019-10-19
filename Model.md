@@ -16,7 +16,7 @@ class Pet(scrapy.Item):
     breed = scrapy.Field()                     # Pet breed
     sex = scrapy.Field()                       # Pet sex (male/female)
     born_date = scrapy.Field()                 # Born date
-    dangerous = scrapy.Field()                 # Pet is dangerous (True/False)
+    dangerous = scrapy.Field()                 # Pet is dangerous (Yes/No/-)
     adopted = scrapy.Field()                   # Pet is already adopted (True/False)
     resource_url = scrapy.Field()              # Url where the resource data is located
     animal_shelter = scrapy.Field()            # Name of animal shelter
