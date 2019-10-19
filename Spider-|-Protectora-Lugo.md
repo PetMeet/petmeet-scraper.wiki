@@ -104,7 +104,7 @@ def get_next_page(self, response):
 </tr>
 ```
 
-Quite simple process again, every ```<tr>``` inside the main table has a ```<div class="box_listado">``` that contains the ```<a>``` tag with the url that we need. We just need to search for those div with that specific class and then we will get the urls.
+Quite simple process again, every ```<tr>``` inside the main table has a ```<div class="box_listado">``` that contains the ```<a>``` tag with the url that we need. We just need to search for those divs with that specific class and then we will get the urls.
 
 ```python
 PROTECTORA_LUGO_PAGE_DETAILS_LINK_XPATH = "//div[@class='box_listado']/a/@href"
@@ -114,3 +114,4 @@ pet_urls = response.xpath(PROTECTORA_LUGO_PAGE_DETAILS_LINK_XPATH).getall()
         for url in pet_urls:
             yield scrapy.Request(url, callback=self.parse_pet_info)
 ```
+
