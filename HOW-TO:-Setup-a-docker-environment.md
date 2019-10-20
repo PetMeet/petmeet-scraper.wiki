@@ -6,7 +6,7 @@ This are the steps to create a docker environment to execute this project withou
 As mentioned before, we just need to install docker. Take a look at the [docker official page](https://www.docker.com/).
 
 ## Setting up RabbitMQ
-Take it easy! Use the official (RabbitMQ docker image)[https://hub.docker.com/_/rabbitmq]. Use the management image if you want to use the graphical interface to see the queue status.
+Take it easy! Use the official [RabbitMQ docker image](https://hub.docker.com/_/rabbitmq). Use the management image if you want to use the graphical interface to see the queue status.
 
 Run this command to have a running RabbitMQ container:
 
