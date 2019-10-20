@@ -33,3 +33,6 @@ You can see this article as an example of how document in this wiki: [Spider | P
 
 ### Spiders
 [Spider | Protectora Vilagarcia](https://github.com/PetMeet/petmeet-scraper/wiki/Spider-%7C-Protectora-Vilagarcia) ![In Development](https://img.shields.io/badge/Status-In%20Development-yellow)
+
+[Spider | Protectora Lugo](https://github.com/PetMeet/petmeet-scraper/wiki/Spider-%7C-Protectora-Lugo)  ![In Development](https://img.shields.io/badge/Status-In%20Development-yellow)
+
