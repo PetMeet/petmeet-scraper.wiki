@@ -52,8 +52,8 @@ For retrieve the pet list I focus on the class of the items of the pet lists and
 <div class="pet-image">
     <a href="adopciones/perros/nara" title="Nara - Perros en adopción">
         <img src="includes/img-inc.php?ruta=../img/peixinos/&amp;nombreImagen=nara.jpg&amp;tipoW=Fija&amp;tipoH=Fija&amp;wThumb=255&amp;hThumb=255&amp;recorteW=Si&amp;recorteH=Si&amp;deformarH=No&amp;deformarW=No" alt="Nara - Perros en adopción">
-</a>
-<a class="adoptada" href="adopciones/perros/nara"></a>
+    </a>
+    <a class="adoptada" href="adopciones/perros/nara"></a>
 </div>
 ```
 
@@ -62,49 +62,102 @@ def parse_pets_urls(self, response):
         pet_urls = response.xpath('//div[contains (@class, "col-lg-3 col-md-4 col-sm-6 mix")]//div[@class="pet-image"]')
 ```
 
+Some pets have the status 'adoptada' or 'preadoptada'. This data can't be found on the pet page, so I need to catch this information for this page, before to route to the pet info page. 
+
+```python
+def parse_pets_urls(self, response):
+    ...
+
+     for url in pet_urls:
+            status = None
+
+            adopted = url.xpath('a[@class="adoptada"]').get()
+            if (adopted != None):
+                status = 'adopted'
+            
+            pre_adopted = url.xpath('a[@class="preadoptada"]').get()
+            if (pre_adopted != None):
+                status: 'preadopted'
+            
+            pet_page = url.xpath('a').attrib['href']
+            
+            request = scrapy.Request(self.base_url + pet_page, callback= self.parse_pet_info)
+            request.cb_kwargs['status'] = status
+
+            yield request 
+```
+
 ### Fetching the Pet data
 ![Pet Page](https://i.imgur.com/ox5Ljsp.png)
 
 ```html
-<div id="principal_contenidos"> 
-   
-    ...
-    
-    <strong class="estado estado2"><span>en adopción</span></strong>
+<div class="pet-single-info animate-onscroll">
 
-    <dl>
-        <dt class="ficha_tipo">Clase </dt>
-	<dd class="ficha_tipo">Gato</dd>
-	<dt class="ficha_nombre">Nombre:</dt>
-	<dd class="ficha_nombre">Nacar</dd>
-	<dt class="ficha_desde">Desde </dt>
-	<dd class="ficha_desde">6-6-2019</dd>
-	
-        ...
-	
-    </dl>
-            
-    ...
+    <div class="row">
+        <div class="col-md-5">
+
+            <!--<h6 class="pet-name"></h6>-->
+            <ul class="pet-info-list">
+                <li><span>Nombre:</span>GRUMPY</li>
+                <li><span>Tipo:</span>Gato</li>
+                <li><span>Sexo:</span>Hembra</li>
+
+
+            ...
+
+        </div>
+    </div>
 
 </div>
 ```
 
-Once navigated to a Pet page, I can retrieve the information with accessing the desired `<dt>` because they all are marked with an unique class.
+Once navigated to a Pet page, I can retrieve the information with accessing the list of items. Due to this list is not allways complete, the data is not always retrieve in the same position. In order do pass over this, I check manually al the attributes of the page.
 
 ```python
-def parse_pet_info(self, response):
-   
-    ...
-    
-    pet = Pet()
+def parse_pet_info(self, response, status):
+        #img = response.xpath('//a[@data-fancybox=""]/img').attrib['src']
 
-    pet['name'] = response.xpath("//dd[@class='ficha_nombre']/text()").get()
-    pet['breed'] = response.xpath("//dd[@class='ficha_raza']/text()").get()
-    pet['sex'] = response.xpath("//dd[@class='ficha_sexo']/text()").get()
-    pet['born_date'] = response.xpath("//dd[@class='ficha_nacimiento']/text()").get()
-    pet['dangerous'] = None
-    pet['aptitude'] = None
-    pet['adult_weight'] = response.xpath("//dd[@class='ficha_peso']/text()").get()
+        #keys = response.xpath('//ul[@class="pet-info-list"]//span/text()').extract()
+        data = response.xpath('//ul[@class="pet-info-list"]/li')
+
+        pet = Pet()
+
+        for index, value in enumerate(data):
+            if index == len(data) - 1:
+                break
+            
+            field = value.xpath('span/text()').get()
+            
+            if (field == 'None'):
+                field = None
+
+            contain = value.xpath('text()').get()
+
+            self.write_pet(pet, field, contain)
+```
+
+```python
+def write_pet(self, pet, field, contain):
+        if (field == 'Nombre:'):
+            pet['name'] = contain
+        elif (field == 'Tipo:'):
+            return
+        elif (field == 'Sexo:'):
+            pet['sex'] = contain
+        elif (field == 'Nacimiento:'):
+            pet['born_date'] = contain
+        elif (field == 'Edad:'):
+            return
+        elif (field == 'Peso:'):
+            pet['adult_weight'] = contain
+        elif (field == 'Esterilizado:'):
+            return
+        elif (field == 'Chip:'):
+            return
+        elif (field == 'Vacunado:'):
+            return
+        elif (field == 'Observaciones:'):
+            return
 ```
 
 ## Further Work
