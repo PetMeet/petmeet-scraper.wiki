@@ -88,7 +88,7 @@ def parse_pets_urls(self, response):
 ```
 
 ### Fetching the Pet data
-![Pet Page](https://i.imgur.com/ox5Ljsp.png)
+![Pet Page](https://i.imgur.com/SrP9srF.png)
 
 ```html
 <div class="pet-single-info animate-onscroll">
