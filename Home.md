@@ -28,6 +28,9 @@ If you're working on a `Spider`, you must document the general aspects of the pa
 You can see this article as an example of how document in this wiki: [Spider | Protectora Vilagarcia](https://github.com/PetMeet/petmeet-scraper/wiki/Spider-%7C-Protectora-Vilagarcia)
 
 ## Resources
+### HOW TOs
+[HOW TO: Setup a docker environment](https://github.com/PetMeet/petmeet-scraper/wiki/HOW-TO:-Setup-a-docker-environment)
+
 ### Models
 [Pet Model](https://github.com/PetMeet/petmeet-scraper/wiki/Model) ![In Development](https://img.shields.io/badge/Status-In%20Development-yellow)
 
@@ -36,3 +39,8 @@ You can see this article as an example of how document in this wiki: [Spider | P
 
 [Spider | Protectora Lugo](https://github.com/PetMeet/petmeet-scraper/wiki/Spider-%7C-Protectora-Lugo)  ![In Development](https://img.shields.io/badge/Status-In%20Development-yellow)
 
+[Spider | Protectora Villa Peixiño](https://github.com/PetMeet/petmeet-scraper/wiki/Spider-%7C-Protectora-Villa-Peixi%C3%B1o) ![In Development](https://img.shields.io/badge/Status-In%20Development-yellow)
+
+### Pipelines
+
+[Pipeline | RabbitMQ](https://github.com/PetMeet/petmeet-scraper/wiki/Pipeline-%7C-RabbitMQ) ![In Development](https://img.shields.io/badge/Status-In%20Development-yellow)
