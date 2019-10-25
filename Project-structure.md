@@ -25,7 +25,7 @@ As mentioned before we only have the Pet model for the moment. Take a look at [P
 
 ## Spiders package
 
-[Spiders package](https://i.imgur.com/MNT2RRU.png)
+![Spiders package](https://i.imgur.com/MNT2RRU.png)
 
 The spiders package contains all the implemented spiders. Every spiders has is own folder with its implementation and a `constants.py` file were all constants used by the spider are saved.
 
