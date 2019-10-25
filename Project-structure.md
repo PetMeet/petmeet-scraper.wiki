@@ -16,7 +16,7 @@ The project is divided in three main packages
 In the root folder we have also have common files used by Scrapy Framework:
 
 * **middlewares**: middlewares used by spiders to process responses (we are using default ones)
-* **pipelines**: pipelines used by spiders (we are using a custom pipeline for RabbitMQ[RabbitMQ](https://github.com/PetMeet/petmeet-scraper/wiki/))
+* **pipelines**: pipelines used by spiders (we are using a custom pipeline for RabbitMQ[RabbitMQ](https://github.com/PetMeet/petmeet-scraper/wiki/Pipeline-%7C-RabbitMQ))
 * **settings**: several configurations regarding scrapy framework
 
 ## Models package
