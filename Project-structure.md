@@ -31,3 +31,15 @@ The spiders package contains all the implemented spiders. Every spiders has is o
 
 ## Tests package
 
+![Tests package](https://i.imgur.com/59YLPYp.png)
+
+The tests package contains the respective unit tests for every spider. It exists a folder for each spider that contains:
+
+* The test implementation itself
+* The test constants used by the test implementation
+* The test factory which will provide the different models to make assertions
+
+We also have other two independent subpackages inside the tests package:
+
+* The **resources** package that includes the local html files to perform tests
+* The **utils** package that includes the ``response_provider.py`` which creates fake responses and real http responses
