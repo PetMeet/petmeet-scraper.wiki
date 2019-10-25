@@ -21,7 +21,7 @@ In the root folder we have also have common files used by Scrapy Framework:
 
 ## Models package
 
-As mentioned before we only have the Pet model for the moment. Take a look at [Pet](https://github.com/PetMeet/petmeet-scraper/wiki)
+As mentioned before we only have the Pet model for the moment. Take a look at [Pet](https://github.com/PetMeet/petmeet-scraper/wiki/Model)
 
 ## Spiders package
 
