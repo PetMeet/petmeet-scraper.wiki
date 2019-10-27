@@ -34,6 +34,12 @@ This page shows all pets in a single page, so there's no need for navigation.
 
 Every pet has it's own ```<a class="enDatosAnimal">``` tag where we can get the href.
 
+**XPATH**
+
+```python
+PROTECTORA_GATOCAN_PAGE_DETAILS_LINK_XPATH = "//a[@class='enDatosAnimal']/@href"
+```
+
 ```python
 def parse_pet_urls(self, response):
     pet_urls = response.xpath(PROTECTORA_GATOCAN_PAGE_DETAILS_LINK_XPATH).getall()
