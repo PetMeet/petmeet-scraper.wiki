@@ -44,3 +44,70 @@ def parse_pet_urls(self, response):
 ```
 
 ### Fetching the Pet data
+
+```html
+<table class="tbDatosAnimal">
+    <tbody>
+    <tr>
+        <td class="tdDatosAnimal"><b>Nome:</b>&nbsp;Marcos</td>
+    </tr>
+    <tr>
+        <td class="tdDatosAnimal"><b>Raza:</b>&nbsp;Cruce de Siamés</td>
+    </tr>
+    <tr>
+        <td>
+            <table cellpadding="0" cellspacing="0">
+                <tbody>
+                <tr>
+                    <td style="padding-bottom: 4px;padding-top: 0px;" class="tdDatosAnimal"><b>Sexo:</b>&nbsp;Macho</td>
+                    <td class="tdDatosAnimal">&nbsp;&nbsp;&nbsp;&nbsp;<b>Esterilizado/a:</b>&nbsp;Non</td>
+                </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td class="tdDatosAnimal"><b>Data&nbsp;Nac.&nbsp;Aproximada:</b>&nbsp;10/09/2019</td>
+    </tr>
+    <tr>
+        <td class="tdDatosAnimal"><b>Descripción:</b>&nbsp;</td>
+    </tr>
+    <tr>
+        <td class="tdDatosAnimal" style="text-align:justify;">Son un gatiño tremendamente guapo e cariñoso que busca un
+            bo fogar<br>
+            <br>
+        </td>
+    </tr>
+    <tr>
+        <td class="tdDatosAnimal" style="text-align:justify;">Máis fotos e información en:&nbsp;<a
+                href="http://gatocan.forosactivos.net/t4340-marcos#17408"
+                target="target=&quot;_blank&quot;">Marcos_Foro</a></td>
+    </tr>
+    </tbody>
+</table>
+```
+
+The pet data is inside a table ```<table class="tbDatosAnimal">```. The interesting data for us belongs to the columns ```td class='tdDatosAnimal'```.
+
+```python
+def parse_pet_info(self, response):
+
+    data = [d.replace(u'\xa0', '').strip() for d in response.xpath(PROTECTORA_GATOCAN_PET_DATA_XPATH).getall()]
+
+    pet = Pet()
+
+    pet['name'] = data[0]
+    pet['pet_type'] = response.meta['pet_type']
+    pet['picture'] = get_pet_picture_url(self.base_url, response)
+    pet['breed'] = data[1]
+    pet['sex'] = get_pet_sex(data[2])
+    pet['born_date'] = data[5] if pet['pet_type'] == 'CAT' else data[8]
+    pet['dangerous'] = '-'
+    pet['adopted'] = '-'
+    pet['resource_url'] = response.url
+    pet['animal_shelter'] = PROTECTORA_GATOCAN_NAME
+    pet['animal_shelter_location'] = PROTECTORA_GATOCAN_LOCATION
+    pet['description'] = data[7] if pet['pet_type'] == 'CAT' else data[10]
+
+    yield pet
+```
