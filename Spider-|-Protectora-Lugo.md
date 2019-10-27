@@ -110,9 +110,13 @@ def get_next_page(self, response):
 
 Quite simple process again, every ```<tr>``` inside the main table has a ```<div class="box_listado">``` that contains the ```<a>``` tag with the url that we need. We just need to search for those divs with that specific class and then we will get the urls.
 
+**XPATH**
 ```python
 PROTECTORA_LUGO_PAGE_DETAILS_LINK_XPATH = "//div[@class='box_listado']/a/@href"
+```
 
+**Python Code**
+```python
 pet_urls = response.xpath(PROTECTORA_LUGO_PAGE_DETAILS_LINK_XPATH).getall()
         
         for url in pet_urls:
@@ -137,8 +141,13 @@ pet_urls = response.xpath(PROTECTORA_LUGO_PAGE_DETAILS_LINK_XPATH).getall()
 
 Quite easy again, the data is wrapped inside a ```div class="item-page">``` tag that contains the desired data. The pet informatiojn is inside the 7th div and the relevant elements appear inside the ```<b>``` tags. Once we have this information we just need to adapt it a little bit to match model specification.
 
+**XPATH**
 ```python
 PROTECTORA_LUGO_PET_DATA_XPATH = "//div[@class='item-page']/div[7]/b/text()"
+```
+
+**Python Code**
+```python
 
 data = response.xpath(PROTECTORA_LUGO_PET_DATA_XPATH).getall()
 
