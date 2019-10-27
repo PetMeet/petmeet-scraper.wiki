@@ -103,7 +103,7 @@ The pet data is inside a table ```<table class="tbDatosAnimal">```. The interest
 PROTECTORA_GATOCAN_PET_DATA_XPATH = "//table[@class='tbDatosAnimal']//tr//td[@class='tdDatosAnimal']/text()"
 ```
 
-** Python Code**
+**Python Code**
 
 ```python
 def parse_pet_info(self, response):
