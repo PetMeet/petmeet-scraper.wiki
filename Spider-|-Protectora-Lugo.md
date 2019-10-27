@@ -3,8 +3,6 @@ Last Edit: [Bruno López](https://github.com/brunoLPZ)
 
 Spider of web: [protectoralugo.org](http://www.protectoralugo.org/)
 
-File: Not in master yet.
-
 ![Status](https://img.shields.io/badge/status-In%20Development-yellow?style=for-the-badge)
 
 ## General Information
