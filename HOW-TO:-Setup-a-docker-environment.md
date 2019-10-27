@@ -16,4 +16,4 @@ Run this command to have a running RabbitMQ container:
 PetMeet-scraper already has a Dockerfile which builds an environment with the required dependencies. You only need to execute from the project root directory the following commands to run a specific scraper.
 
 * ```docker build -t "scrapy_env" .```, this will build the docker image
-* ```docker run -e SPIDER="protectora_lugo_spider" --net="host" --name "scrapy" scrapy_env```, this will run the *protectora_lugo_spider* giving the name *scrapy* to the container and allowing the access to our host network with the ```--net="host"``` option (required to communicate with RabbitMQ container)
+* ```docker run --net="host" --name "scrapy" scrapy_env```, this will run all spiders allowing the access to our host network with the ```--net="host"``` option (required to communicate with RabbitMQ container)
