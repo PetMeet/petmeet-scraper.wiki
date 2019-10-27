@@ -40,6 +40,8 @@ Every pet has it's own ```<a class="enDatosAnimal">``` tag where we can get the 
 PROTECTORA_GATOCAN_PAGE_DETAILS_LINK_XPATH = "//a[@class='enDatosAnimal']/@href"
 ```
 
+**Python Code**
+
 ```python
 def parse_pet_urls(self, response):
     pet_urls = response.xpath(PROTECTORA_GATOCAN_PAGE_DETAILS_LINK_XPATH).getall()
@@ -94,6 +96,14 @@ def parse_pet_urls(self, response):
 ```
 
 The pet data is inside a table ```<table class="tbDatosAnimal">```. The interesting data for us belongs to the columns ```td class='tdDatosAnimal'```.
+
+**XPATH**
+
+```python
+PROTECTORA_GATOCAN_PET_DATA_XPATH = "//table[@class='tbDatosAnimal']//tr//td[@class='tdDatosAnimal']/text()"
+```
+
+** Python Code**
 
 ```python
 def parse_pet_info(self, response):
